@@ -290,6 +290,30 @@ h2{font-size:clamp(2.3rem,5.6vw,3.6rem)}
 .calc-result p{color:#d8cdb6}.calc-result .btn{width:100%;margin-top:22px}
 .calc-note{font-size:.9rem;margin-top:16px;color:#bdb096}
 @media(max-width:900px){.calc-grid{grid-template-columns:1fr}}
+.design3d{background:var(--bg2);border-top:1px solid var(--line)}
+.d3-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:36px;align-items:start;margin-top:40px}
+.d3-stage{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 24px 50px rgba(80,62,28,.16);background:linear-gradient(180deg,#efe7d8,#e2d5bd);aspect-ratio:16/10;touch-action:none;cursor:grab}
+.d3-stage:active{cursor:grabbing}
+.d3-stage canvas{width:100%;height:100%;display:block}
+.d3-hint{position:absolute;left:14px;bottom:12px;background:rgba(33,28,20,.82);color:#f6d47c;font-weight:700;font-size:.88rem;border-radius:999px;padding:8px 14px;pointer-events:none}
+.d3-panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:0 14px 34px rgba(80,62,28,.1)}
+.d3-panel label{display:block;font-weight:700;margin:18px 0 10px}
+.d3-panel label:first-child{margin-top:0}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}
+.swatch{width:46px;height:46px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #d8cbb2;cursor:pointer;padding:0}
+.swatch[aria-pressed="true"]{box-shadow:0 0 0 3px var(--gold)}
+.d3-panel .btn{width:100%;margin-top:24px}
+@media(max-width:900px){.d3-grid{grid-template-columns:1fr}.d3-stage{aspect-ratio:4/3}}
+.ba{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 24px 50px rgba(80,62,28,.16);aspect-ratio:16/9;max-width:920px;margin:40px auto 0;touch-action:none}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba .after{clip-path:inset(0 0 0 50%)}
+.ba .handle{position:absolute;top:0;bottom:0;left:50%;width:4px;background:#e8b94a;transform:translateX(-50%);pointer-events:none}
+.ba .handle::after{content:"↔";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#e8b94a;color:#211c14;font-weight:900;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.3rem}
+.ba .tag{position:absolute;top:14px;background:rgba(33,28,20,.85);color:#f6d47c;font-weight:800;border-radius:999px;padding:7px 15px;font-size:.88rem;pointer-events:none}
+.ba .tag.l{left:14px}.ba .tag.r{right:14px}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.zones{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}
+.zones span{border:1px solid #d8cbb2;background:#fff;border-radius:999px;padding:9px 16px;font-weight:600;font-size:.95rem}
 </style>
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
@@ -323,6 +347,7 @@ h2{font-size:clamp(2.3rem,5.6vw,3.6rem)}
       <a href="#trabajos">Trabajos</a>
       <a href="#como-trabajamos">Cómo trabajamos</a>
       <a href="#calculadora">Calculadora</a>
+      <a href="#diseno3d">Diseño 3D</a>
       <a href="#zona">Zona</a>
       <a href="#preguntas">Preguntas</a>
       <a href="#contacto">Contacto</a>
@@ -496,6 +521,14 @@ h2{font-size:clamp(2.3rem,5.6vw,3.6rem)}
         </div>
       </div>
 
+      <div class="ba" id="beforeAfter" aria-label="Comparador antes y después de una reforma">
+        <img src="assets/img-2bf974531d1d.webp" alt="Estancia en demolición al inicio de la reforma" loading="lazy">
+        <img class="after" id="baAfter" src="assets/img-9d81ee156537.webp" alt="Salón luminoso terminado tras la reforma" loading="lazy">
+        <span class="tag l">ANTES</span><span class="tag r">DESPUÉS</span>
+        <div class="handle" id="baHandle"></div>
+        <input type="range" id="baRange" min="0" max="100" value="50" aria-label="Desliza para comparar antes y después">
+      </div>
+      <p style="text-align:center;color:var(--muted);margin-top:14px">Desliza para ver el antes y el después de una reforma.</p>
       <div class="videos-head">
         <h3>Vídeos de obra</h3>
         <span>Grabados en nuestros propios trabajos. Se cargan solo cuando le das a reproducir.</span>
@@ -587,6 +620,42 @@ h2{font-size:clamp(2.3rem,5.6vw,3.6rem)}
           <div class="num">04</div>
           <h3>Obra y entrega</h3>
           <p>Ejecutamos el trabajo con todos los gremios coordinados y te entregamos el espacio listo para disfrutarlo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="design3d" id="diseno3d">
+    <div class="wrap">
+      <p class="kicker">Diseño 3D</p>
+      <h2>Ve tu reforma <span class="gold">antes de empezar</span></h2>
+      <p class="lead">Gira la estancia con el dedo o el ratón, cambia el color de las paredes, el suelo y el estilo, y mira cómo quedaría tu casa reformada.</p>
+      <div class="d3-grid">
+        <div class="d3-stage" id="d3Stage" aria-label="Vista 3D interactiva de una estancia reformada">
+          <span class="d3-hint">↔ Arrastra para girar la estancia</span>
+        </div>
+        <div class="d3-panel">
+          <label>Color de paredes</label>
+          <div class="swatches" id="d3Walls">
+            <button type="button" class="swatch" style="background:#f3ead9" data-c="0xf3ead9" data-name="crema" aria-pressed="true" aria-label="Paredes crema"></button>
+            <button type="button" class="swatch" style="background:#ffffff" data-c="0xffffff" data-name="blanco" aria-pressed="false" aria-label="Paredes blancas"></button>
+            <button type="button" class="swatch" style="background:#b7c4ad" data-c="0xb7c4ad" data-name="verde salvia" aria-pressed="false" aria-label="Paredes verde salvia"></button>
+            <button type="button" class="swatch" style="background:#9db4c6" data-c="0x9db4c6" data-name="azul grisáceo" aria-pressed="false" aria-label="Paredes azul grisáceo"></button>
+            <button type="button" class="swatch" style="background:#d9b48f" data-c="0xd9b48f" data-name="arena" aria-pressed="false" aria-label="Paredes arena"></button>
+          </div>
+          <label>Suelo</label>
+          <div class="chips" id="d3Floor">
+            <button type="button" class="chip" aria-pressed="true" data-c="0xb98a5a" data-name="madera clara">Madera clara</button>
+            <button type="button" class="chip" aria-pressed="false" data-c="0x8a6844" data-name="madera oscura">Madera oscura</button>
+            <button type="button" class="chip" aria-pressed="false" data-c="0xcfd0cc" data-name="porcelánico gris">Porcelánico gris</button>
+          </div>
+          <label>Estilo</label>
+          <div class="chips" id="d3Style">
+            <button type="button" class="chip" aria-pressed="true" data-sofa="0x3f5a52" data-name="moderno">Moderno</button>
+            <button type="button" class="chip" aria-pressed="false" data-sofa="0xa97616" data-name="cálido">Cálido</button>
+            <button type="button" class="chip" aria-pressed="false" data-sofa="0x55565a" data-name="minimalista">Minimalista</button>
+          </div>
+          <a class="btn btn-wa" id="d3Btn" href="https://wa.me/34678956811" target="_blank" rel="noopener"><svg fill="currentColor" aria-hidden="true"><use href="#wa-icon"/></svg>Quiero una reforma así</a>
         </div>
       </div>
     </div>
@@ -688,6 +757,9 @@ h2{font-size:clamp(2.3rem,5.6vw,3.6rem)}
         <p class="kicker">Zona de servicio</p>
         <p class="big">Trabajamos en <span class="gold">Barcelona</span> y alrededores</p>
         <p class="lead">Si tu vivienda está en Barcelona o en su entorno, podemos ir a verla y prepararte el presupuesto sin compromiso.</p>
+      <div class="zones" aria-label="Zonas donde trabajamos">
+          <span>Barcelona</span><span>Badalona</span><span>Santa Coloma</span><span>Sant Adrià</span><span>L'Hospitalet</span><span>Cornellà</span><span>Esplugues</span><span>Montcada</span><span>Sabadell</span><span>Terrassa</span>
+        </div>
       </div>
       <div class="zone-card reveal">
         <h3>¿No sabes si llegamos a tu zona?</h3>
@@ -857,6 +929,20 @@ if ('IntersectionObserver' in window) {
 } else {
   document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
 }
+// Comparador antes / después
+(function () {
+  var range = document.getElementById('baRange');
+  var after = document.getElementById('baAfter');
+  var handle = document.getElementById('baHandle');
+  if (!range) return;
+  function upd() {
+    after.style.clipPath = 'inset(0 0 0 ' + range.value + '%)';
+    handle.style.left = range.value + '%';
+  }
+  range.addEventListener('input', upd);
+  upd();
+})();
+
 // Calculadora orientativa de reforma
 (function () {
   var rates = {
@@ -900,6 +986,110 @@ if ('IntersectionObserver' in window) {
   calc();
 })();
 
+// Diseño 3D interactivo
+(function () {
+  var stage = document.getElementById('d3Stage');
+  var btn = document.getElementById('d3Btn');
+  var choice = { wall: 'crema', floor: 'madera clara', style: 'moderno' };
+  function updateBtn() {
+    var msg = 'Hola, he probado el diseño 3D de vuestra web: me gusta con paredes ' + choice.wall + ', suelo de ' + choice.floor + ' y estilo ' + choice.style + '. Quiero presupuesto sin compromiso para una reforma así.';
+    btn.href = 'https://wa.me/34678956811?text=' + encodeURIComponent(msg);
+  }
+  updateBtn();
+  if (!window.THREE || !stage) return;
+  var scene = new THREE.Scene();
+  scene.background = new THREE.Color(0xefe7d8);
+  var camera = new THREE.PerspectiveCamera(45, 16 / 10, 0.1, 100);
+  var renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.shadowMap.enabled = true;
+  stage.appendChild(renderer.domElement);
+  function size() {
+    var w = stage.clientWidth, h = stage.clientHeight;
+    renderer.setSize(w, h);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  }
+  size();
+  window.addEventListener('resize', size);
+  scene.add(new THREE.AmbientLight(0xffffff, 0.75));
+  var sun = new THREE.DirectionalLight(0xfff2d9, 0.9);
+  sun.position.set(6, 9, 6);
+  sun.castShadow = true;
+  scene.add(sun);
+  var room = new THREE.Group();
+  scene.add(room);
+  function mat(c) { return new THREE.MeshStandardMaterial({ color: c, roughness: 0.85 }); }
+  function box(w, h, d, x, y, z, material) {
+    var m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), material);
+    m.position.set(x, y, z);
+    m.castShadow = true; m.receiveShadow = true;
+    room.add(m);
+    return m;
+  }
+  var floorMat = mat(0xb98a5a), wallMat = mat(0xf3ead9), sofaMat = mat(0x3f5a52);
+  var woodMat = mat(0x7a5a38), whiteMat = mat(0xf7f4ec), goldMat = mat(0xc98f1d), glassMat = new THREE.MeshStandardMaterial({ color: 0xbfe0ea, roughness: 0.15, metalness: 0.1 });
+  box(10, 0.2, 8, 0, -0.1, 0, floorMat);                    // suelo
+  box(10, 4.6, 0.2, 0, 2.3, -4, wallMat);                  // pared fondo
+  box(0.2, 4.6, 8, -5, 2.3, 0, wallMat);                   // pared izquierda
+  box(3.2, 2.2, 0.08, -2.4, 2.7, -3.86, glassMat);         // ventana
+  box(3.4, 0.12, 0.14, -2.4, 3.84, -3.84, whiteMat);
+  box(3.4, 0.12, 0.14, -2.4, 1.56, -3.84, whiteMat);
+  box(4.6, 0.06, 3.2, -1.2, 0.04, 0.6, mat(0xe6dcc4));     // alfombra
+  box(3.4, 0.75, 1.25, -1.2, 0.55, 1.5, sofaMat);          // sofá base
+  box(3.4, 0.95, 0.32, -1.2, 1.15, 2.0, sofaMat);          // respaldo
+  box(0.35, 0.55, 1.25, -2.95, 0.95, 1.5, sofaMat);
+  box(0.35, 0.55, 1.25, 0.55, 0.95, 1.5, sofaMat);
+  box(1.7, 0.1, 0.85, -1.2, 0.42, -0.1, woodMat);          // mesa centro
+  box(0.1, 0.42, 0.1, -1.95, 0.21, -0.42, woodMat);
+  box(0.1, 0.42, 0.1, -0.45, 0.21, 0.22, woodMat);
+  box(3.6, 0.95, 0.75, 2.9, 0.48, -3.5, whiteMat);         // mueble cocina
+  box(3.7, 0.1, 0.85, 2.9, 1.0, -3.5, mat(0x3a352c));      // encimera
+  box(3.6, 1.1, 0.5, 2.9, 3.2, -3.68, woodMat);            // muebles altos
+  box(0.9, 1.9, 0.75, 4.45, 0.95, -2.2, mat(0xd9dcda));    // nevera
+  box(2.4, 1.35, 0.08, 1.8, 2.35, -3.86, mat(0x22201c));   // TV/cuadro
+  box(2.15, 1.12, 0.04, 1.8, 2.35, -3.8, mat(0x7fa6b8));
+  var lamp = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.44, 0.55, 20), goldMat);
+  lamp.position.set(-4.2, 1.75, 2.6); lamp.castShadow = true; room.add(lamp);
+  box(0.07, 1.5, 0.07, -4.2, 0.75, 2.6, mat(0x33302a));
+  var plant = new THREE.Mesh(new THREE.ConeGeometry(0.55, 1.5, 10), mat(0x4a7a4f));
+  plant.position.set(4.3, 1.15, 2.7); plant.castShadow = true; room.add(plant);
+  box(0.62, 0.55, 0.62, 4.3, 0.28, 2.7, mat(0xa97616));
+  var angle = 0.65, tilt = 0.42, dragging = false, lastX = 0, lastY = 0, auto = true;
+  function place() {
+    var r = 13.5;
+    camera.position.set(Math.sin(angle) * r * Math.cos(tilt), Math.sin(tilt) * r + 1.2, Math.cos(angle) * r * Math.cos(tilt));
+    camera.lookAt(0, 1.1, 0);
+  }
+  stage.addEventListener('pointerdown', function (e) { dragging = true; auto = false; lastX = e.clientX; lastY = e.clientY; stage.setPointerCapture(e.pointerId); });
+  stage.addEventListener('pointermove', function (e) {
+    if (!dragging) return;
+    angle -= (e.clientX - lastX) * 0.008;
+    tilt = Math.max(0.12, Math.min(0.95, tilt + (e.clientY - lastY) * 0.005));
+    lastX = e.clientX; lastY = e.clientY;
+  });
+  stage.addEventListener('pointerup', function () { dragging = false; });
+  function bindGroup(id, attr, apply, key) {
+    document.querySelectorAll('#' + id + ' [data-' + attr + ']').forEach(function (el) {
+      el.addEventListener('click', function () {
+        document.querySelectorAll('#' + id + ' [data-' + attr + ']').forEach(function (o) { o.setAttribute('aria-pressed', 'false'); });
+        el.setAttribute('aria-pressed', 'true');
+        apply(parseInt(el.dataset[attr], 16));
+        choice[key] = el.dataset.name;
+        updateBtn();
+      });
+    });
+  }
+  bindGroup('d3Walls', 'c', function (c) { wallMat.color.setHex(c); }, 'wall');
+  bindGroup('d3Floor', 'c', function (c) { floorMat.color.setHex(c); }, 'floor');
+  bindGroup('d3Style', 'sofa', function (c) { sofaMat.color.setHex(c); }, 'style');
+  (function loop() {
+    requestAnimationFrame(loop);
+    if (auto) angle += 0.0016;
+    place();
+    renderer.render(scene, camera);
+  })();
+})();
+
 // Animación de entrada al hacer scroll
 if ('IntersectionObserver' in window) {
   var io = new IntersectionObserver(function (entries) {
@@ -910,5 +1100,6 @@ if ('IntersectionObserver' in window) {
   document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
 }
 </script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 </body>
 </html>
