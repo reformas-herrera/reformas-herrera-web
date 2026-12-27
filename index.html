@@ -295,7 +295,7 @@ h2{font-size:clamp(2.3rem,5.6vw,3.6rem)}
 .d3-stage{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 24px 50px rgba(80,62,28,.16);background:linear-gradient(180deg,#efe7d8,#e2d5bd);aspect-ratio:16/10;touch-action:none;cursor:grab}
 .d3-stage:active{cursor:grabbing}
 .d3-stage canvas{width:100%;height:100%;display:block}
-.d3-hint{position:absolute;left:14px;bottom:12px;background:rgba(33,28,20,.82);color:#f6d47c;font-weight:700;font-size:.88rem;border-radius:999px;padding:8px 14px;pointer-events:none}
+.d3-hint{position:absolute;left:50%;transform:translateX(-50%);bottom:12px;white-space:nowrap;background:rgba(33,28,20,.82);color:#f6d47c;font-weight:700;font-size:.88rem;border-radius:999px;padding:8px 14px;pointer-events:none}
 .d3-panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:0 14px 34px rgba(80,62,28,.1)}
 .d3-panel label{display:block;font-weight:700;margin:18px 0 10px}
 .d3-panel label:first-child{margin-top:0}
@@ -314,6 +314,9 @@ h2{font-size:clamp(2.3rem,5.6vw,3.6rem)}
 .ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
 .zones{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}
 .zones span{border:1px solid #d8cbb2;background:#fff;border-radius:999px;padding:9px 16px;font-weight:600;font-size:.95rem}
+.d3-arrow{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:2px solid rgba(232,185,74,.9);background:rgba(33,28,20,.85);color:#f6d47c;font-size:1.5rem;font-weight:900;cursor:pointer;z-index:3;display:flex;align-items:center;justify-content:center}
+.d3-arrow.l{left:12px}.d3-arrow.r{right:12px}
+.d3-arrow:active{background:#e8b94a;color:#211c14}
 </style>
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
@@ -632,7 +635,9 @@ h2{font-size:clamp(2.3rem,5.6vw,3.6rem)}
       <p class="lead">Gira la estancia con el dedo o el ratón, cambia el color de las paredes, el suelo y el estilo, y mira cómo quedaría tu casa reformada.</p>
       <div class="d3-grid">
         <div class="d3-stage" id="d3Stage" aria-label="Vista 3D interactiva de una estancia reformada">
-          <span class="d3-hint">↔ Arrastra para girar la estancia</span>
+          <button type="button" class="d3-arrow l" id="d3Left" aria-label="Girar a la izquierda">‹</button>
+          <button type="button" class="d3-arrow r" id="d3Right" aria-label="Girar a la derecha">›</button>
+          <span class="d3-hint">↔ Gira a la izquierda o a la derecha</span>
         </div>
         <div class="d3-panel">
           <label>Color de paredes</label>
@@ -1069,6 +1074,8 @@ if ('IntersectionObserver' in window) {
     lastX = e.clientX; lastY = e.clientY;
   });
   stage.addEventListener('pointerup', function () { dragging = false; });
+  document.getElementById('d3Left').addEventListener('click', function () { auto = false; angle += 0.45; });
+  document.getElementById('d3Right').addEventListener('click', function () { auto = false; angle -= 0.45; });
   function bindGroup(id, attr, apply, key) {
     document.querySelectorAll('#' + id + ' [data-' + attr + ']').forEach(function (el) {
       el.addEventListener('click', function () {
