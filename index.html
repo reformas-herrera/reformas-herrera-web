@@ -294,7 +294,7 @@ h2{font-size:clamp(2.3rem,5.6vw,3.6rem)}
 .d3-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:36px;align-items:start;margin-top:40px}
 .d3-stage{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 24px 50px rgba(80,62,28,.16);background:linear-gradient(180deg,#efe7d8,#e2d5bd);aspect-ratio:16/10;touch-action:none;cursor:grab}
 .d3-stage:active{cursor:grabbing}
-.d3-stage canvas{width:100%;height:100%;display:block}
+.d3-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .d3-hint{position:absolute;left:50%;transform:translateX(-50%);bottom:12px;white-space:nowrap;background:rgba(33,28,20,.82);color:#f6d47c;font-weight:700;font-size:.88rem;border-radius:999px;padding:8px 14px;pointer-events:none}
 .d3-panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:0 14px 34px rgba(80,62,28,.1)}
 .d3-panel label{display:block;font-weight:700;margin:18px 0 10px}
@@ -632,9 +632,10 @@ h2{font-size:clamp(2.3rem,5.6vw,3.6rem)}
     <div class="wrap">
       <p class="kicker">Diseño 3D</p>
       <h2>Ve tu reforma <span class="gold">antes de empezar</span></h2>
-      <p class="lead">Gira la estancia con el dedo o el ratón, cambia el color de las paredes, el suelo y el estilo, y mira cómo quedaría tu casa reformada.</p>
+      <p class="lead">Gira la estancia con el dedo o el ratón, cambia el color de las paredes, el suelo y el estilo, con techo a dos alturas y luz LED indirecta, y mira cómo quedaría tu casa reformada.</p>
       <div class="d3-grid">
         <div class="d3-stage" id="d3Stage" aria-label="Vista 3D interactiva de una estancia reformada">
+          <img src="assets/img-9d81ee156537.webp" alt="Salón reformado" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
           <button type="button" class="d3-arrow l" id="d3Left" aria-label="Girar a la izquierda">‹</button>
           <button type="button" class="d3-arrow r" id="d3Right" aria-label="Girar a la derecha">›</button>
           <span class="d3-hint">↔ Gira a la izquierda o a la derecha</span>
@@ -653,6 +654,11 @@ h2{font-size:clamp(2.3rem,5.6vw,3.6rem)}
             <button type="button" class="chip" aria-pressed="true" data-c="0xb98a5a" data-name="madera clara">Madera clara</button>
             <button type="button" class="chip" aria-pressed="false" data-c="0x8a6844" data-name="madera oscura">Madera oscura</button>
             <button type="button" class="chip" aria-pressed="false" data-c="0xcfd0cc" data-name="porcelánico gris">Porcelánico gris</button>
+          </div>
+          <label>Techo a dos alturas con luz LED</label>
+          <div class="chips" id="d3Led">
+            <button type="button" class="chip" aria-pressed="true" data-led="on">Luz indirecta encendida</button>
+            <button type="button" class="chip" aria-pressed="false" data-led="off">Apagada</button>
           </div>
           <label>Estilo</label>
           <div class="chips" id="d3Style">
@@ -857,7 +863,7 @@ h2{font-size:clamp(2.3rem,5.6vw,3.6rem)}
   <a class="wa" href="https://wa.me/34678956811?text=Hola%2C%20quiero%20pedir%20presupuesto%20sin%20compromiso%20para%20una%20reforma." target="_blank" rel="noopener"><svg fill="currentColor" aria-hidden="true"><use href="#wa-icon"/></svg>WhatsApp</a>
 </nav>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="assets/three.min.js"></script>
 <script>
 // Mobile menu
 var menuBtn = document.getElementById('menuBtn');
@@ -1006,7 +1012,7 @@ if ('IntersectionObserver' in window) {
   var scene = new THREE.Scene();
   scene.background = new THREE.Color(0xefe7d8);
   var camera = new THREE.PerspectiveCamera(45, 16 / 10, 0.1, 100);
-  var renderer = new THREE.WebGLRenderer({ antialias: true });
+  var renderer; try { renderer = new THREE.WebGLRenderer({ antialias: true }); } catch (e) { return; } renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.shadowMap.enabled = true;
   stage.appendChild(renderer.domElement);
   function size() {
@@ -1060,6 +1066,31 @@ if ('IntersectionObserver' in window) {
   var plant = new THREE.Mesh(new THREE.ConeGeometry(0.55, 1.5, 10), mat(0x4a7a4f));
   plant.position.set(4.3, 1.15, 2.7); plant.castShadow = true; room.add(plant);
   box(0.62, 0.55, 0.62, 4.3, 0.28, 2.7, mat(0xa97616));
+  // Techo a dos alturas con tiras LED de luz indirecta
+  var ceilMat = mat(0xfbf7ee);
+  var ledMat = new THREE.MeshBasicMaterial({ color: 0xffd98a });
+  var ledGroup = new THREE.Group();
+  room.add(ledGroup);
+  function ledBox(w,h,d,x,y,z,m){ var b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m); b.position.set(x,y,z); b.castShadow=false; b.receiveShadow=true; ledGroup.add(b); return b; }
+  ledBox(10, 0.16, 1.25, 0, 4.55, -3.38, ceilMat);      // techo alto zona cocina (banda)
+  ledBox(1.25, 0.16, 8, -4.38, 4.05, 0, ceilMat);       // techo bajo lateral salón (banda)
+  ledBox(6.2, 0.16, 1.0, -1.9, 4.05, 3.5, ceilMat);    // techo bajo frontal salón (banda)
+  ledBox(6.2, 0.5, 0.14, -1.9, 4.3, -0.9, ceilMat);     // escalón entre alturas
+  ledBox(6.2, 0.07, 0.07, -1.9, 4.12, -0.78, ledMat);   // tira LED del escalón
+  ledBox(9.6, 0.07, 0.07, 0, 4.42, -3.82, ledMat);      // tira LED pared fondo
+  ledBox(0.07, 0.07, 4.6, -4.82, 3.92, 1.55, ledMat);   // tira LED lateral
+  var ledLight1 = new THREE.PointLight(0xffd98a, 0.85, 11); ledLight1.position.set(-1.9, 3.8, -0.4); ledGroup.add(ledLight1);
+  var ledLight2 = new THREE.PointLight(0xffd98a, 0.6, 10); ledLight2.position.set(2.6, 4.1, -3.2); ledGroup.add(ledLight2);
+  document.querySelectorAll('#d3Led .chip').forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      document.querySelectorAll('#d3Led .chip').forEach(function (c) { c.setAttribute('aria-pressed', 'false'); });
+      chip.setAttribute('aria-pressed', 'true');
+      var on = chip.dataset.led === 'on';
+      ledMat.color.setHex(on ? 0xffd98a : 0x8f887a);
+      ledLight1.intensity = on ? 0.85 : 0;
+      ledLight2.intensity = on ? 0.6 : 0;
+    });
+  });
   var angle = 0.65, tilt = 0.42, dragging = false, lastX = 0, lastY = 0, auto = true;
   function place() {
     var r = 13.5;
