@@ -276,6 +276,20 @@ h2{font-size:clamp(2.3rem,5.6vw,3.6rem)}
  .mobile-bar svg{width:22px;height:22px}
  footer{padding-bottom:150px}
 }
+.calc{background:linear-gradient(160deg,#2b2417,#211c14);color:#f7f3ec}
+.calc .lead{color:#d8cdb6}.calc-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:start}
+.calc-box{background:#fffdf8;color:#211c14;border-radius:22px;padding:28px;box-shadow:0 24px 50px rgba(0,0,0,.35)}
+.calc-box label{display:block;font-weight:700;margin:0 0 10px}
+.calc-box .field{margin-bottom:22px}
+.calc-box select,.calc-box input[type=number]{width:100%;background:#fff;border:1px solid #d8cbb2;border-radius:12px;color:#211c14;font:inherit;padding:14px 16px;min-height:52px}
+.calc-box input[type=range]{width:100%;accent-color:#a97616;height:40px}
+.calc-m2{font-family:"Barlow Condensed";font-size:1.6rem;font-weight:700;color:#8a5f0e}
+.calc-result{background:rgba(255,253,248,.08);border:1px solid rgba(232,185,74,.55);border-radius:22px;padding:30px}
+.calc-result .lbl{text-transform:uppercase;letter-spacing:.16em;font-size:.8rem;font-weight:800;color:#f6d47c}
+.calc-price{font-family:"Barlow Condensed";font-size:clamp(2.6rem,6vw,4rem);font-weight:700;line-height:1.05;margin:12px 0;color:#fff}
+.calc-result p{color:#d8cdb6}.calc-result .btn{width:100%;margin-top:22px}
+.calc-note{font-size:.9rem;margin-top:16px;color:#bdb096}
+@media(max-width:900px){.calc-grid{grid-template-columns:1fr}}
 </style>
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
@@ -308,6 +322,7 @@ h2{font-size:clamp(2.3rem,5.6vw,3.6rem)}
       <a href="#servicios">Servicios</a>
       <a href="#trabajos">Trabajos</a>
       <a href="#como-trabajamos">Cómo trabajamos</a>
+      <a href="#calculadora">Calculadora</a>
       <a href="#zona">Zona</a>
       <a href="#preguntas">Preguntas</a>
       <a href="#contacto">Contacto</a>
@@ -577,6 +592,48 @@ h2{font-size:clamp(2.3rem,5.6vw,3.6rem)}
     </div>
   </section>
 
+  <section class="calc" id="calculadora">
+    <div class="wrap">
+      <p class="kicker">Calculadora orientativa</p>
+      <h2>¿Cuánto costaría <span class="gold">tu reforma?</span></h2>
+      <p class="lead">Elige el tipo de trabajo y los metros, y te damos una estimación al momento. El precio final te lo confirmamos con visita y presupuesto detallado, sin compromiso.</p>
+      <div class="calc-grid" style="margin-top:40px">
+        <div class="calc-box">
+          <div class="field">
+            <label for="calcType">Tipo de reforma</label>
+            <select id="calcType">
+              <option value="integral">Reforma integral de vivienda</option>
+              <option value="bano">Reforma de baño</option>
+              <option value="cocina">Reforma de cocina</option>
+              <option value="pintura">Pintura de vivienda</option>
+              <option value="microcemento">Microcemento</option>
+              <option value="suelo">Suelo nuevo (laminado o porcelánico)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="calcM2">Metros cuadrados: <span class="calc-m2" id="calcM2Val">80 m²</span></label>
+            <input type="range" id="calcM2" min="3" max="200" value="80" step="1">
+          </div>
+          <div class="field">
+            <label>Calidad de acabados</label>
+            <div class="chips" id="calcQuality" role="group" aria-label="Calidad de acabados">
+              <button type="button" class="chip" aria-pressed="false" data-q="0.85">Básica</button>
+              <button type="button" class="chip" aria-pressed="true" data-q="1">Media</button>
+              <button type="button" class="chip" aria-pressed="false" data-q="1.3">Alta</button>
+            </div>
+          </div>
+        </div>
+        <div class="calc-result">
+          <p class="lbl">Estimación orientativa</p>
+          <p class="calc-price" id="calcPrice">—</p>
+          <p id="calcDetail">Mueve los metros y la estimación se actualiza sola.</p>
+          <a class="btn btn-wa" id="calcBtn" href="https://wa.me/34678956811" target="_blank" rel="noopener"><svg fill="currentColor" aria-hidden="true"><use href="#wa-icon"/></svg>Pedir presupuesto exacto por WhatsApp</a>
+          <p class="calc-note">Precio orientativo sin IVA, según el estado y los materiales. No es un presupuesto cerrado: el precio final se confirma tras ver la vivienda.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="presupuesto">
     <div class="wrap quote">
       <div class="quote-side reveal">
@@ -800,6 +857,49 @@ if ('IntersectionObserver' in window) {
 } else {
   document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
 }
+// Calculadora orientativa de reforma
+(function () {
+  var rates = {
+    integral: { label: 'una reforma integral', min: 750, max: 1150 },
+    bano: { label: 'la reforma de mi baño', min: 950, max: 1450, floor: 4200 },
+    cocina: { label: 'la reforma de mi cocina', min: 850, max: 1300, floor: 5500 },
+    pintura: { label: 'pintar mi vivienda', min: 14, max: 22 },
+    microcemento: { label: 'un trabajo de microcemento', min: 90, max: 140 },
+    suelo: { label: 'poner suelo nuevo', min: 48, max: 78 }
+  };
+  var typeEl = document.getElementById('calcType');
+  var m2El = document.getElementById('calcM2');
+  var m2Val = document.getElementById('calcM2Val');
+  var priceEl = document.getElementById('calcPrice');
+  var detailEl = document.getElementById('calcDetail');
+  var btnEl = document.getElementById('calcBtn');
+  var quality = 1, qualityName = 'media';
+  function fmt(n) { return (Math.round(n / 100) * 100).toLocaleString('es-ES'); }
+  function calc() {
+    var r = rates[typeEl.value];
+    var m2 = parseInt(m2El.value, 10);
+    m2Val.textContent = m2 + ' m²';
+    var lo = r.min * m2 * quality, hi = r.max * m2 * quality;
+    if (r.floor) { lo = Math.max(lo, r.floor * quality); hi = Math.max(hi, r.floor * 1.5 * quality); }
+    priceEl.textContent = fmt(lo) + ' € – ' + fmt(hi) + ' €';
+    detailEl.textContent = 'Para ' + r.label + ' de unos ' + m2 + ' m² con acabados de calidad ' + qualityName + ', en Barcelona y alrededores.';
+    var msg = 'Hola, he usado la calculadora de vuestra web: quiero presupuesto sin compromiso para ' + r.label + ' de unos ' + m2 + ' m², calidad ' + qualityName + '. La estimación me salió ' + fmt(lo) + ' € – ' + fmt(hi) + ' €. ¿Podemos concretar el precio exacto?';
+    btnEl.href = 'https://wa.me/34678956811?text=' + encodeURIComponent(msg);
+  }
+  typeEl.addEventListener('change', calc);
+  m2El.addEventListener('input', calc);
+  document.querySelectorAll('#calcQuality .chip').forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      document.querySelectorAll('#calcQuality .chip').forEach(function (c) { c.setAttribute('aria-pressed', 'false'); });
+      chip.setAttribute('aria-pressed', 'true');
+      quality = parseFloat(chip.dataset.q);
+      qualityName = chip.textContent.trim().toLowerCase();
+      calc();
+    });
+  });
+  calc();
+})();
+
 // Animación de entrada al hacer scroll
 if ('IntersectionObserver' in window) {
   var io = new IntersectionObserver(function (entries) {
