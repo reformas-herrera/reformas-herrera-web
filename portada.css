@@ -99,3 +99,4 @@ footer a:hover{color:#fff!important}
 @media(max-width:640px){.hero-ctas .btn{width:100%}}
 .hero{display:block!important}.hero .wrap{width:100%}
 .hero{padding:48px 0 56px!important}.hero h1{max-width:none!important;text-shadow:none!important;font-size:clamp(2.5rem,4vw,3.7rem)}.hero-copy>p{text-shadow:none!important}.hero .hero-photo{height:520px;min-height:0;align-self:center}.nav-phone{font-weight:800!important;color:var(--ink)!important;white-space:nowrap}#contacto a{color:#fff!important}#contacto .ccard{color:var(--ink)!important}@media(max-width:1200px){.nav-phone{display:none!important}}
+.faq-a{padding:0 20px}.faq-item.open .faq-a{padding-bottom:18px}
