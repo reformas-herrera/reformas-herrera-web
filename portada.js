@@ -13,11 +13,11 @@
     bg.remove();
   }
   var footer = document.querySelector('footer');
-  var order = ['servicios','como-trabajamos','por-que','trabajos','diseno-3d','calculadora','presupuesto','zona','resenas','preguntas','contacto'];
+  var order = ['servicios','como-trabajamos','por-que','trabajos','diseno3d','calculadora','presupuesto','zona','resenas','preguntas','contacto'];
   if (footer) {
     order.forEach(function (id) {
       var el = document.getElementById(id);
-      if (el) footer.parentNode.insertBefore(el, footer);
+      if (el) (document.querySelector('main') || footer.parentNode).appendChild(el);
     });
   }
   var contacto = document.getElementById('contacto');
