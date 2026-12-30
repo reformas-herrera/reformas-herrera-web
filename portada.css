@@ -1,0 +1,74 @@
+/* Reformas Herrera — portada renovada: estructura profesional, marca y contenidos propios */
+:root{--bg:#f8f4ee;--bg2:#fffdf8;--card:#ffffff;--line:#e8ded0;--ink:#141210;--muted:#5c564e;--gold:#f97316;--gold2:#ea580c;--gold-bright:#fb923c;--gold-ink:#ffffff;--wa:#22c15e;--radius:20px;--max:1240px}
+body{background:var(--bg);color:var(--ink);font-family:Barlow,system-ui,sans-serif}
+h1,h2,h3,h4{font-family:Barlow,system-ui,sans-serif!important;text-transform:none!important;letter-spacing:-.02em;font-weight:800;line-height:1.12}
+h2{font-size:clamp(2rem,4vw,3rem);text-align:center}
+h2 .gold,h1 .gold{color:var(--gold)}
+section{padding:84px 0}
+section .lead{text-align:center;margin-left:auto;margin-right:auto;max-width:760px;color:var(--muted);font-size:1.12rem}
+.kicker{justify-content:center;color:var(--gold);letter-spacing:.16em;font-size:.82rem}
+.kicker:before{display:none}
+.topbar{display:none!important}
+header{background:rgba(248,244,238,.96)!important;border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}
+header .wrap{max-width:var(--max)}
+.brand img{height:58px!important;border-radius:12px}
+nav.main a{font-weight:600;color:var(--ink)}
+nav.main a:hover{color:var(--gold2)}
+.btn{border-radius:12px!important;font-weight:700;box-shadow:0 8px 20px rgba(249,115,22,.18)}
+.btn-gold{background:var(--gold)!important;color:#fff!important;border-color:var(--gold)!important}
+.btn-gold:hover{background:var(--gold2)!important}
+.btn-wa{background:var(--wa)!important;color:#fff!important;border-color:var(--wa)!important;box-shadow:0 8px 20px rgba(34,193,94,.22)}
+.btn-outline,.btn-ghost{background:#fff!important;color:var(--ink)!important;border:1.5px solid #d8cfc0!important;box-shadow:none}
+/* Portada en dos columnas */
+.hero{background:var(--bg)!important;color:var(--ink)!important;padding:64px 0 76px!important;min-height:0!important}
+.hero:before,.hero:after{display:none!important}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;column-gap:56px;align-items:center}
+.hero .wrap>*{grid-column:1}
+.hero .hero-photo{grid-column:2;grid-row:1/span 6;width:100%;height:100%;min-height:480px;max-height:560px;object-fit:cover;border-radius:24px;box-shadow:0 24px 50px rgba(20,18,16,.18)}
+.hero-badge{background:transparent!important;border:0!important;color:var(--gold)!important;padding:0!important;letter-spacing:.16em;font-weight:800;font-size:.82rem}
+.hero h1{color:var(--ink)!important;font-size:clamp(2.7rem,4.8vw,4.3rem);margin:14px 0 18px}
+.hero .lead{color:var(--muted)!important;text-align:left;margin:0;font-size:1.18rem;max-width:560px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.hero-points{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.hero-points>*{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:600;font-size:.94rem;color:var(--ink)!important}
+/* Franja de confianza en tarjetas */
+.trust{background:transparent!important;padding:6px 0 30px!important}
+.trust .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.trust-item{background:#fff;border:1px solid var(--line)!important;border-radius:18px;padding:24px 22px;box-shadow:0 10px 26px rgba(20,18,16,.06)}
+.trust-item b{font-family:Barlow,sans-serif;text-transform:none;color:var(--ink);font-size:1.12rem;letter-spacing:0}
+.trust-item span{color:var(--muted)}
+/* Tarjetas generales */
+section article{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 12px 30px rgba(20,18,16,.06)}
+section article h3{font-size:1.35rem}
+section article img{border-radius:0}
+#como-trabajamos,#resenas{background:#fff}
+#trabajos img{border-radius:16px}
+#trabajos article{box-shadow:none}
+input,select,textarea{border-radius:12px!important;border:1.5px solid #ddd2c2!important;background:#fff!important;color:var(--ink)!important;padding:13px 15px!important;font:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(249,115,22,.45);border-color:var(--gold)!important}
+/* Preguntas frecuentes */
+#preguntas button{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;font:inherit;font-weight:700;color:var(--ink);width:100%;text-align:left;cursor:pointer}
+/* Reseñas Google */
+#resenas .wrap{text-align:center}
+#resenas .btn{margin-top:10px}
+/* Llamada final naranja */
+#contacto{background:var(--gold)!important;color:#fff!important;text-align:center}
+#contacto h2,#contacto .lead,#contacto p{color:#fff!important}
+#contacto .kicker{color:#ffe4cc}
+#contacto a{color:#fff}
+#contacto .btn-gold{background:#fff!important;color:var(--gold2)!important;border-color:#fff!important}
+#contacto article{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.35);color:#fff;box-shadow:none}
+.cta-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:900px;margin:44px auto 0}
+.cta-stats b{display:block;font-size:1.7rem;font-weight:800}
+.cta-stats span{color:#ffe9d6}
+/* Pie negro en columnas */
+footer{background:#0a0a0a!important;color:#cfc9c0!important;padding:64px 0 30px!important}
+footer a{color:#cfc9c0!important;text-decoration:none}
+footer a:hover{color:#fff!important}
+.footer-cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:36px;max-width:var(--max);margin:0 auto;padding:0 20px;text-align:left}
+.footer-cols h4{color:#fff;font-size:1.05rem;margin-bottom:14px}
+.footer-cols ul{list-style:none;display:grid;gap:10px;padding:0;margin:0}
+.footer-cols img{height:64px;width:auto;border-radius:12px;margin-bottom:14px}
+.footer-legal{max-width:var(--max);margin:40px auto 0;padding:22px 20px 0;border-top:1px solid #2a2a2a;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.92rem;color:#9a958c}
+@media(max-width:980px){.hero .wrap{grid-template-columns:1fr;row-gap:34px}.hero .wrap>*{grid-column:1}.hero .hero-photo{grid-column:1;grid-row:auto;min-height:320px}.trust .wrap{grid-template-columns:repeat(2,1fr)}.footer-cols{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){section{padding:60px 0}.hero{padding:40px 0 52px!important}.hero h1{font-size:2.45rem}.hero-cta .btn{width:100%}.trust .wrap{grid-template-columns:1fr}.cta-stats{grid-template-columns:1fr}.footer-cols{grid-template-columns:1fr}.brand img{height:48px!important}}
