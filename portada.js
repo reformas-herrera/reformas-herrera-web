@@ -55,3 +55,4 @@
       '<span><a href="#contacto">Contacto</a> · <a href="#preguntas">Preguntas frecuentes</a></span></div>';
   }
 })();
+(function(){var nav=document.querySelector('header nav.main');if(nav&&!nav.querySelector('.nav-phone')){var a=document.createElement('a');a.className='nav-phone';a.href='tel:+34678956811';a.textContent='678 95 68 11';var cta=nav.querySelector('.btn');nav.insertBefore(a,cta||null);}})();
