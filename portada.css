@@ -1,5 +1,5 @@
 /* Reformas Herrera — portada renovada: estructura profesional, marca y contenidos propios */
-:root{--bg:#f8f4ee;--bg2:#fffdf8;--card:#ffffff;--line:#e8ded0;--ink:#141210;--muted:#5c564e;--gold:#f97316;--gold2:#ea580c;--gold-bright:#fb923c;--gold-ink:#ffffff;--wa:#22c15e;--radius:20px;--max:1240px}
+:root{--bg:#f8f4ee;--bg2:#fffdf8;--card:#ffffff;--line:#e8ded0;--ink:#141210;--muted:#5c564e;--gold:#a97616;--gold2:#8a5f0e;--gold-bright:#e8b94a;--gold-ink:#ffffff;--wa:#22c15e;--radius:20px;--max:1240px}
 body{background:var(--bg);color:var(--ink);font-family:Barlow,system-ui,sans-serif}
 h1,h2,h3,h4{font-family:Barlow,system-ui,sans-serif!important;text-transform:none!important;letter-spacing:-.02em;font-weight:800;line-height:1.12}
 h2{font-size:clamp(2rem,4vw,3rem);text-align:center}
@@ -14,7 +14,7 @@ header .wrap{max-width:var(--max)}
 .brand img{height:58px!important;border-radius:12px}
 nav.main a{font-weight:600;color:var(--ink)}
 nav.main a:hover{color:var(--gold2)}
-.btn{border-radius:12px!important;font-weight:700;box-shadow:0 8px 20px rgba(249,115,22,.18)}
+.btn{border-radius:12px!important;font-weight:700;box-shadow:0 8px 20px rgba(169,118,22,.18)}
 .btn-gold{background:var(--gold)!important;color:#fff!important;border-color:var(--gold)!important}
 .btn-gold:hover{background:var(--gold2)!important}
 .btn-wa{background:var(--wa)!important;color:#fff!important;border-color:var(--wa)!important;box-shadow:0 8px 20px rgba(34,193,94,.22)}
@@ -45,22 +45,22 @@ section article img{border-radius:0}
 #trabajos img{border-radius:16px}
 #trabajos article{box-shadow:none}
 input,select,textarea{border-radius:12px!important;border:1.5px solid #ddd2c2!important;background:#fff!important;color:var(--ink)!important;padding:13px 15px!important;font:inherit}
-input:focus,select:focus,textarea:focus{outline:2px solid rgba(249,115,22,.45);border-color:var(--gold)!important}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(169,118,22,.45);border-color:var(--gold)!important}
 /* Preguntas frecuentes */
 #preguntas button{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;font:inherit;font-weight:700;color:var(--ink);width:100%;text-align:left;cursor:pointer}
 /* Reseñas Google */
 #resenas .wrap{text-align:center}
 #resenas .btn{margin-top:10px}
-/* Llamada final naranja */
+/* Llamada final dorada */
 #contacto{background:var(--gold)!important;color:#fff!important;text-align:center}
 #contacto h2,#contacto .lead,#contacto p{color:#fff!important}
-#contacto .kicker{color:#ffe4cc}
+#contacto .kicker{color:#fbeecd}
 #contacto a{color:#fff}
 #contacto .btn-gold{background:#fff!important;color:var(--gold2)!important;border-color:#fff!important}
 #contacto article{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.35);color:#fff;box-shadow:none}
 .cta-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:900px;margin:44px auto 0}
 .cta-stats b{display:block;font-size:1.7rem;font-weight:800}
-.cta-stats span{color:#ffe9d6}
+.cta-stats span{color:#f6ecd7}
 /* Pie negro en columnas */
 footer{background:#0a0a0a!important;color:#cfc9c0!important;padding:64px 0 30px!important}
 footer a{color:#cfc9c0!important;text-decoration:none}
